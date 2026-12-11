@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Chess Study Helper</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><span class="logo">♞</span><div><h1>Chess Study Helper</h1><small>Локальный Stockfish · учебный режим</small></div></header>
+<p id="status" role="status">Проверка вкладки…</p>
+<label>Ключ локального сервера<input id="token" type="password" autocomplete="off" placeholder="Ключ из окна Start.cmd"></label>
+<div class="settings"><label>Расчёт<select id="time"><option value="300">0.3 с</option><option value="1000" selected>1 с</option><option value="2000">2 с</option><option value="5000">5 с</option></select></label><label>Варианты<select id="lines"><option>1</option><option selected>3</option></select></label></div>
+<button id="analyze" disabled>Анализ позиции</button>
+<details id="manual"><summary>Импорт FEN (только учебная доска)</summary><textarea id="fen" rows="3" placeholder="Полная строка FEN"></textarea><button id="import" disabled>Анализ FEN</button></details>
+<div id="result" aria-live="polite"></div>
+<footer>Без скриншотов, автокликов и облачных API. Не используйте подсказки в партиях против людей.</footer>
+<script src="reader.js"></script><script src="move-view.js"></script><script src="popup.js"></script></body></html>

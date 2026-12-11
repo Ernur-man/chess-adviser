@@ -1,0 +1,1 @@
+Download Stockfish from https://stockfishchess.org/download/ and place the extracted executable here as stockfish.exe (Windows) or stockfish (Linux). No engine binary is bundled.

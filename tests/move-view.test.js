@@ -1,0 +1,16 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {parseBoard,moveDescription,scoreDescription,boardSquares}=require('../extension/move-view.js');
+const start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const move=(fen,uci,san)=>moveDescription(fen,{uci,san});
+test('initial FEN has 32 pieces',()=>assert.equal(Object.keys(parseBoard(start).pieces).length,32));
+test('pawn instructions',()=>assert.equal(move(start,'e2e4','e4').instruction,'Перемести пешку с e2 на e4.'));
+test('knight instructions',()=>assert.equal(move(start,'g1f3','Nf3').instruction,'Перемести коня с g1 на f3.'));
+test('black move',()=>assert.equal(move(start.replace(' w ',' b '),'g8f6','Nf6').piece,'n'));
+test('capture',()=>assert.match(move('4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1','e4d5','exd5').notes[0],/пешка/));
+test('en passant',()=>assert.match(move('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1','e5d6','exd6').notes[0],/на проходе/));
+test('castling',()=>assert.match(move('4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1','e1g1','O-O').instruction,/короткую рокировку/));
+test('promotion',()=>assert.match(move('4k3/P7/8/8/8/8/8/4K3 w - - 0 1','a7a8n','a8=N').instruction,/Преврати пешку в коня/));
+test('check and mate notation',()=>{assert.match(move('4k3/8/8/8/8/8/4R3/4K3 w - - 0 1','e2e7','Re7+').notes[0],/шах/);assert.match(move('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1','f7g7','Qg7#').notes[0],/мат/);});
+test('scores from white perspective',()=>{assert.match(scoreDescription('-2.40','b'),/Чёрные.*\+2.40/);assert.match(scoreDescription('+1.20','b'),/Белые.*-1.20/);assert.match(scoreDescription('0.01','w'),/равная/);assert.match(scoreDescription('#-3','w'),/Чёрные.*3/);});
+test('board orientations',()=>{const w=boardSquares('w'),b=boardSquares('b');assert.equal(w[0],'a8');assert.equal(w[63],'h1');assert.equal(b[0],'h1');assert.equal(b[63],'a8');assert.equal(new Set(w).size,64);});
+test('bad input rejected',()=>{assert.throws(()=>move(start,'e3e4','e4'));assert.throws(()=>move(start,'???',''));assert.throws(()=>parseBoard('8/8 w'));});

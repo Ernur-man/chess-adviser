@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+local-key.txt
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+build/
+dist/
+
+# Windows
+Thumbs.db
+Desktop.ini

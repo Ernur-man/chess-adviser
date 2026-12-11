@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Study Helper",
+  "version": "1.2.0",
+  "description": "Manual local Stockfish position analysis on supported Chess.com board pages.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess Study Helper"
+  }
+}
